@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mirai-realestate",
+  "main": "src/index.js",
+  "compatibility_date": "2026-08-05",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/uploads/*", "/property/*"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "mirai-realestate-db", "database_id": "96941041-e54a-4b13-b5c9-5e6298d8d7b4", "migrations_dir": "migrations" }
+  ],
+  "kv_namespaces": [{ "binding": "UPLOADS", "id": "26afc0f07eae41a582025ea068015473" }]
+}

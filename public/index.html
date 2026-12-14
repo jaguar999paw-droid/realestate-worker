@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="World Class Properties Kenya - Find your perfect home. Browse houses, apartments, and land for sale or rent with trusted local experts.">
+  <title>World Class Properties Kenya | Find Your Perfect Place</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="/" aria-label="World Class Properties Kenya home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 10.5L12 3l9 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5.5 9.8V21h13V9.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9.5 21v-5.5h5V21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">World Class <span class="brand-accent">Properties</span></span>
+      </a>
+
+      <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="#listings">Listings</a>
+        <a class="nav-link" href="#how-it-works">How it works</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#contact">Contact</a>
+        <a class="btn btn-primary btn-small nav-cta" href="/admin.html">Manage Listings</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-bg" aria-hidden="true">
+      <img src="/images/properties/property1.png" alt="World Class Properties Kenya - Modern Home" class="hero-bg-img">
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="container hero-inner">
+      <p class="eyebrow hero-eyebrow">
+        <span class="eyebrow-line" aria-hidden="true"></span>
+        Trusted real estate, made simple
+      </p>
+      <h1 class="hero-title">Find a place that feels like <span class="hero-title-accent">home.</span></h1>
+      <p class="hero-lead">Discover thoughtfully curated homes, apartments, and land. Whether you're buying, renting, or investing, we'll help you find the right fit.</p>
+
+      <!-- Search bar -->
+      <form class="search-bar" id="hero-search" role="search" aria-label="Property search">
+        <div class="search-field">
+          <label class="search-label" for="q-location">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.7" stroke="currentColor" stroke-width="1.6"/></svg>
+            Location
+          </label>
+          <input type="text" id="q-location" class="search-input" placeholder="City, neighborhood..." autocomplete="off">
+        </div>
+        <div class="search-divider" aria-hidden="true"></div>
+        <div class="search-field">
+          <label class="search-label" for="q-type">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3V10.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 21v-6h6v6" stroke="currentColor" stroke-width="1.6"/></svg>
+            Property type
+          </label>
+          <select id="q-type" class="search-input search-select">
+            <option value="">All types</option>
+            <option value="House">House</option>
+            <option value="Apartment">Apartment</option>
+            <option value="Land">Land</option>
+          </select>
+        </div>
+        <div class="search-divider" aria-hidden="true"></div>
+        <div class="search-field">
+          <label class="search-label" for="q-max-price">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2v20M17 5.5c0-1.9-2.2-3.5-5-3.5S7 3.6 7 5.5 9.2 9 12 9s5 1.6 5 3.5S14.8 16 12 16s-5-1.6-5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            Max price
+          </label>
+          <select id="q-max-price" class="search-input search-select">
+            <option value="">No max</option>
+            <option value="200000">$200,000</option>
+            <option value="350000">$350,000</option>
+            <option value="500000">$500,000</option>
+            <option value="750000">$750,000</option>
+            <option value="1000000">$1,000,000</option>
+            <option value="1500000">$1,500,000</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary search-submit">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>Search</span>
+        </button>
+      </form>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-num" id="stat-count">6+</span>
+          <span class="hero-stat-label">Curated listings</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">3</span>
+          <span class="hero-stat-label">Property types</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">100%</span>
+          <span class="hero-stat-label">Dedicated support</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Facebook Page Plugin -->
+  <div class="facebook-plugin">
+    <!-- Facebook SDK -->
+    <div id="facebook-root"></div>
+    <script>
+      window.fbAsyncInit = function() {
+        FB.init({
+          xfbml: true,
+          version: 'v18.0'
+        });
+      };
+      
+      (function(d, s, id) {
+        var js, fjs = d.getElementsByTagName(s)[0];
+        if (d.getElementById(id)) return;
+        js = d.createElement(s); js.id = id;
+        js.src = 'https://connect.facebook.net/en_US/sdk/xfbml.client.shared.js';
+        fjs = d.getElementsByTagName(s)[0];
+        d.getElementsByTagName('head')[0].appendChild(js);
+      }(document, 'script', 'facebook-jssdk'));
+    </script>
+    
+    <!-- Page Plugin -->
+    <div class="fb-page" data-href="https://www.facebook.com/ThikaGrove" data-tabs="timeline" data-width="100%" data-height="600" data-small-header="false" data-adapt-container="true">
+      <blockquote cite="https://www.facebook.com/ThikaGrove" class="fb-xfbml-parse-ignore">
+        <a href="https://www.facebook.com/ThikaGrove">World Class Properties Kenya</a>
+      </blockquote>
+    </div>
+  </div>
+  
+  <!-- Trust bar -->
+  <div class="trust-bar">
+    <div class="container trust-bar-inner">
+      <div class="trust-item">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 20 6v5c0 5.25-3.4 8.9-8 10-4.6-1.1-8-4.75-8-10V6l8-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Verified listings</span>
+      </div>
+      <div class="trust-item">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>Fast responses</span>
+      </div>
+      <div class="trust-item">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7.5-4.5-7.5-10.2a4.3 4.3 0 0 1 7.5-2.8 4.3 4.3 0 0 1 7.5 2.8C19.5 16.5 12 21 12 21Z" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span>Local expertise</span>
+      </div>
+      <div class="trust-item">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h11v8H3V7Zm11 2h3l3 3v3h-6V9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7.5" cy="17.5" r="1.8" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="17.5" r="1.8" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span>Guided viewings</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Listings -->
+  <section class="section section-listings" id="listings">
+    <div class="container">
+      <div class="section-header section-header-row">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Our listings</p>
+          <h2 class="section-title">Explore available properties</h2>
+          <p class="section-lead">Hand-picked homes, apartments, and land across the country. Use the filters to narrow down your search.</p>
+        </div>
+        <div class="section-header-aside">
+          <span class="results-pill" id="results-pill"><span id="results-count">0</span> properties</span>
+        </div>
+      </div>
+
+      <div class="listings-layout">
+        <!-- Filters sidebar -->
+        <aside class="filters-panel" aria-label="Filters">
+          <div class="filters-panel-inner">
+            <div class="filters-header">
+              <h3 class="filters-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                Filters
+              </h3>
+              <button type="button" class="btn-link" id="clear-filters">Clear all</button>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label" for="filter-search">Search</label>
+              <input type="text" id="filter-search" class="filter-input" placeholder="Keyword, address...">
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label" for="filter-location">Location</label>
+              <input type="text" id="filter-location" class="filter-input" placeholder="Any location" list="location-suggestions">
+              <datalist id="location-suggestions"></datalist>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label" for="filter-type">Property type</label>
+              <select id="filter-type" class="filter-input">
+                <option value="">All types</option>
+                <option value="House">House</option>
+                <option value="Apartment">Apartment</option>
+                <option value="Land">Land</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label" for="filter-status">Status</label>
+              <select id="filter-status" class="filter-input">
+                <option value="">Any</option>
+                <option value="For Sale">For Sale</option>
+                <option value="For Rent">For Rent</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <span class="filter-label">Price range</span>
+              <div class="filter-row">
+                <input type="number" id="filter-min-price" class="filter-input" placeholder="Min" min="0">
+                <input type="number" id="filter-max-price" class="filter-input" placeholder="Max" min="0">
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <div class="filter-row">
+                <div>
+                  <label class="filter-label" for="filter-beds">Min beds</label>
+                  <select id="filter-beds" class="filter-input">
+                    <option value="">Any</option>
+                    <option value="1">1+</option>
+                    <option value="2">2+</option>
+                    <option value="3">3+</option>
+                    <option value="4">4+</option>
+                    <option value="5">5+</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="filter-label" for="filter-baths">Min baths</label>
+                  <select id="filter-baths" class="filter-input">
+                    <option value="">Any</option>
+                    <option value="1">1+</option>
+                    <option value="2">2+</option>
+                    <option value="3">3+</option>
+                    <option value="4">4+</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label" for="filter-min-area">Min area (sq ft)</label>
+              <input type="number" id="filter-min-area" class="filter-input" placeholder="e.g. 1000" min="0">
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label" for="filter-sort">Sort by</label>
+              <select id="filter-sort" class="filter-input">
+                <option value="featured">Featured first</option>
+                <option value="newest">Newest</option>
+                <option value="price-asc">Price: low to high</option>
+                <option value="price-desc">Price: high to low</option>
+                <option value="area-desc">Largest area</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-block" id="apply-filters">Apply filters</button>
+          </div>
+        </aside>
+
+        <!-- Results -->
+        <div class="listings-results">
+          <div class="active-filters" id="active-filters" aria-live="polite"></div>
+          <div class="property-grid" id="property-grid">
+            <!-- Cards rendered by JS -->
+          </div>
+          <div class="empty-state" id="empty-state" hidden>
+            <div class="empty-icon" aria-hidden="true">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M3 10.5 12 3l9 7.5V21H3V10.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m9 9 6 6m0-6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <h3>No properties match your filters</h3>
+            <p>Try broadening your search or clearing some filters to see more results.</p>
+            <button type="button" class="btn btn-outline" id="empty-clear">Clear filters</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section section-soft" id="how-it-works">
+    <div class="container">
+      <div class="section-header section-header-center">
+        <p class="eyebrow eyebrow-center"><span class="eyebrow-line" aria-hidden="true"></span>How it works<span class="eyebrow-line" aria-hidden="true"></span></p>
+        <h2 class="section-title">Your next move, in three simple steps</h2>
+        <p class="section-lead">We make finding and securing your property straightforward from start to finish.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-icon">
+            <span class="step-num">01</span>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.6"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Search & discover</h3>
+          <p>Browse our curated listings and use filters to find properties that match your lifestyle, budget, and location.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-icon">
+            <span class="step-num">02</span>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 7V3m8 4V3M4 9h16M5 6h14a1 1 0 0 1 1 1v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Book a viewing</h3>
+          <p>Found a place you love? Send a viewing request in a few clicks and our team will arrange a time that works for you.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-icon">
+            <span class="step-num">03</span>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3V10.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Move in with confidence</h3>
+          <p>We guide you through every detail so you can settle into your new home with clarity and peace of mind.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Value -->
+  <section class="section" id="about">
+    <div class="container about-layout">
+      <div class="about-media">
+        <div class="about-photo about-photo-main">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&q=80&auto=format&fit=crop" alt="Bright modern living room interior">
+        </div>
+        <div class="about-photo about-photo-inset">
+          <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=700&q=80&auto=format&fit=crop" alt="Modern home exterior with warm lighting">
+        </div>
+        <div class="about-badge">
+          <span class="about-badge-num">10+</span>
+          <span class="about-badge-text">Years of<br>trusted service</span>
+        </div>
+      </div>
+      <div class="about-content">
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Why World Class Properties Kenya</p>
+        <h2 class="section-title">A smarter way to find your next property</h2>
+        <p class="section-lead">We're a local team passionate about connecting people with places they'll love. From cozy starter homes to landmark investments, we bring care and clarity to every step.</p>
+        <ul class="check-list">
+          <li>
+            <span class="check-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2 2 4-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div><strong>Curated, quality listings</strong><span>Every property is reviewed so you see only genuine, well-presented options.</span></div>
+          </li>
+          <li>
+            <span class="check-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2 2 4-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div><strong>Honest guidance</strong><span>Clear information, transparent pricing, and advice you can rely on.</span></div>
+          </li>
+          <li>
+            <span class="check-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2 2 4-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div><strong>End-to-end support</strong><span>From the first search to the final handover, we're with you all the way.</span></div>
+          </li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Lead capture -->
+  <section class="section section-soft" id="contact">
+    <div class="container contact-layout">
+      <div class="contact-intro">
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Get in touch</p>
+        <h2 class="section-title">Let's find the right property for you</h2>
+        <p class="section-lead">Have a question, want to book a viewing, or need a free valuation? Send us a message and our team will get back to you promptly.</p>
+
+        <div class="contact-cards">
+          <div class="contact-card">
+            <div class="contact-card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5.17 12.8 19.8 19.8 0 0 1 2.11 4.14 2 2 0 0 1 4.09 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L8.09 10a16 16 0 0 0 5.91 5.91l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 16.9Z" stroke="currentColor" stroke-width="1.6"/></svg>
+            </div>
+            <div>
+              <span class="contact-card-label">Call us</span>
+              <span class="contact-card-value">(555) 234-5678</span>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4V6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m22 7-9.4 6.5a1 1 0 0 1-1.2 0L2 7" stroke="currentColor" stroke-width="1.6"/></svg>
+            </div>
+            <div>
+              <span class="contact-card-label">Email</span>
+              <span class="contact-card-value">stevanomirai@gmail.com</span>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.7" stroke="currentColor" stroke-width="1.6"/></svg>
+            </div>
+            <div>
+              <span class="contact-card-label">Office</span>
+              <span class="contact-card-value">120 Market Street, Suite 400<br>Austin, TX 78701</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="office-hours">
+          <p class="office-hours-title">Office hours</p>
+          <p>Monday – Friday: 9:00 AM – 6:00 PM</p>
+          <p>Saturday: 10:00 AM – 4:00 PM</p>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap">
+        <form class="lead-form" id="lead-form" novalidate>
+          <h3 class="form-title">Send us a message</h3>
+          <p class="form-sub">We'll respond within one business day.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="lead-name">Full name <span class="req">*</span></label>
+              <input type="text" id="lead-name" name="name" class="form-input" placeholder="Jane Smith" required autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lead-email">Email address <span class="req">*</span></label>
+              <input type="email" id="lead-email" name="email" class="form-input" placeholder="you@example.com" required autocomplete="email">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="lead-phone">Phone number</label>
+              <input type="tel" id="lead-phone" name="phone" class="form-input" placeholder="(555) 000-0000" autocomplete="tel">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lead-type">I'm interested in</label>
+              <select id="lead-type" name="type" class="form-input">
+                <option value="inquiry">General inquiry</option>
+                <option value="viewing">Booking a viewing</option>
+                <option value="valuation">Property valuation</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="lead-property">Property (optional)</label>
+            <select id="lead-property" name="propertyId" class="form-input">
+              <option value="">Select a property...</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="lead-message">Message <span class="req">*</span></label>
+            <textarea id="lead-message" name="message" class="form-input form-textarea" rows="5" placeholder="Tell us what you're looking for..." required></textarea>
+          </div>
+
+          <p class="form-feedback" id="lead-feedback" role="status" aria-live="polite"></p>
+
+          <button type="submit" class="btn btn-primary btn-block" id="lead-submit">
+            <span class="btn-label">Send message</span>
+          </button>
+          <p class="form-note">By submitting, you agree to be contacted by World Class Properties Kenya regarding your inquiry. We never share your information.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <a class="brand brand-footer" href="/">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 10.5L12 3l9 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M5.5 9.8V21h13V9.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9.5 21v-5.5h5V21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-name">World Class <span class="brand-accent">Properties</span></span>
+        </a>
+        <p class="footer-tagline">Helping you find a place that feels like home. Trusted listings, honest guidance, and personal support.</p>
+        <div class="footer-socials">
+          <a class="social-link" href="https://www.instagram.com" aria-label="Instagram" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg>
+          </a>
+          <a class="social-link" href="https://www.facebook.com" aria-label="Facebook" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M17 3h-3a5 5 0 0 0-5 5v3H6v4h3v6h4v-6h3l1-4h-4V8a1 1 0 0 1 1-1h3V3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="social-link" href="https://www.linkedin.com" aria-label="LinkedIn" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9v9M6 6v.01M10 18v-5.5c0-1.5 1-2.5 2.5-2.5s2.5 1 2.5 2.5V18M10 9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-heading">Company</h4>
+        <ul class="footer-links">
+          <li><a href="#about">About us</a></li>
+          <li><a href="#listings">Listings</a></li>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-heading">Property types</h4>
+        <ul class="footer-links">
+          <li><a href="#listings" data-footer-type="House">Houses</a></li>
+          <li><a href="#listings" data-footer-type="Apartment">Apartments</a></li>
+          <li><a href="#listings" data-footer-type="Land">Land</a></li>
+          <li><a href="/admin.html">Manage listings</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-heading">Contact</h4>
+        <ul class="footer-contact">
+          <li>120 Market Street, Suite 400<br>Austin, TX 78701</li>
+          <li><a href="tel:+15552345678">(555) 234-5678</a></li>
+          <li><a href="mailto:hello@worldclassproperties.co.ke">hello@worldclassproperties.co.ke</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="footer-year"></span> World Class Properties Kenya. All rights reserved.</p>
+      <p class="footer-bottom-note">Built with care for the people who call a place home.</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <script src="/app.js"></script>
+</body>
+</html>

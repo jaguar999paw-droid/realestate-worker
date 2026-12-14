@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View property details at World Class Properties Kenya.">
+  <title>Property Details | World Class Properties Kenya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="/" aria-label="World Class Properties Kenya home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 10.5L12 3l9 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5.5 9.8V21h13V9.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9.5 21v-5.5h5V21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">World Class <span class="brand-accent">Properties</span></span>
+      </a>
+      <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="/#listings">Listings</a>
+        <a class="nav-link" href="/#how-it-works">How it works</a>
+        <a class="nav-link" href="/#about">About</a>
+        <a class="nav-link" href="/#contact">Contact</a>
+        <a class="btn btn-primary btn-small nav-cta" href="/admin.html">Manage Listings</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-hero-small">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="/#listings">Listings</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span id="breadcrumb-current" aria-current="page">Property</span>
+      </nav>
+    </div>
+  </div>
+
+  <main class="property-detail">
+    <div class="container">
+      <div id="property-loading" class="detail-loading">
+        <div class="skeleton" style="height:520px; border-radius:10px; margin-bottom:28px;"></div>
+        <div class="skeleton skeleton-line lg" style="width:40%; height:32px;"></div>
+        <div class="skeleton skeleton-line md" style="width:60%;"></div>
+        <div class="skeleton skeleton-line sm" style="width:30%;"></div>
+      </div>
+
+      <div id="property-not-found" class="empty-state" hidden>
+        <div class="empty-icon" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M3 10.5 12 3l9 7.5V21H3V10.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m9 9 6 6m0-6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Property not found</h3>
+        <p>The listing you're looking for may have been removed or the link may be incorrect.</p>
+        <a class="btn btn-primary" href="/#listings">Browse all listings</a>
+      </div>
+
+      <div id="property-content" class="detail-layout" hidden>
+        <!-- Main column -->
+        <div class="detail-main">
+          <!-- Gallery -->
+          <div class="gallery" id="gallery">
+            <div class="gallery-main">
+              <span class="badge badge-status gallery-main-badge" id="gallery-status">For Sale</span>
+              <button class="gallery-nav prev" id="gallery-prev" aria-label="Previous image">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="m15 19-7-7 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <img id="gallery-main-img" src="" alt="Property photo" >
+              <button class="gallery-nav next" id="gallery-next" aria-label="Next image">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="gallery-counter" id="gallery-counter">1 / 1</div>
+            </div>
+            <div class="gallery-thumbs" id="gallery-thumbs"></div>
+          </div>
+
+          <!-- Header -->
+          <div class="detail-header">
+            <div class="detail-topline">
+              <span class="detail-type-pill" id="detail-type">House</span>
+              <span class="detail-type-pill" id="detail-status-pill">For Sale</span>
+            </div>
+            <h1 class="detail-title" id="detail-title">Property title</h1>
+            <p class="detail-address">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.7" stroke="currentColor" stroke-width="1.6"/></svg>
+              <span id="detail-address">Address</span>
+            </p>
+          </div>
+
+          <!-- Key facts -->
+          <div class="key-facts" id="key-facts">
+            <div class="fact" id="fact-beds">
+              <div class="fact-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 18v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5M3 18v2m18-2v2M7 11V8a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+              <span class="fact-value" id="fact-beds-val">0</span>
+              <span class="fact-label">Bedrooms</span>
+            </div>
+            <div class="fact" id="fact-baths">
+              <div class="fact-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 12h16M6 12V7a2 2 0 0 1 4 0v1m-4 4 1.2 5h9.6L18 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="fact-value" id="fact-baths-val">0</span>
+              <span class="fact-label">Bathrooms</span>
+            </div>
+            <div class="fact" id="fact-area">
+              <div class="fact-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+              <span class="fact-value" id="fact-area-val">0</span>
+              <span class="fact-label">Sq Ft</span>
+            </div>
+            <div class="fact" id="fact-lot">
+              <div class="fact-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M7 4v16M12 4v16M17 4v16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".45"/></svg></div>
+              <span class="fact-value" id="fact-lot-val">-</span>
+              <span class="fact-label">Lot (acres)</span>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="detail-block">
+            <h2 class="detail-block-title">About this property</h2>
+            <p class="detail-description" id="detail-description"></p>
+          </div>
+
+          <!-- Features -->
+          <div class="detail-block" id="features-block">
+            <h2 class="detail-block-title">Features & amenities</h2>
+            <ul class="feature-list" id="feature-list"></ul>
+          </div>
+
+          <!-- Map -->
+          <div class="detail-block">
+            <h2 class="detail-block-title">Location</h2>
+            <div class="detail-map-wrap">
+              <iframe id="detail-map" title="Property location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <p class="map-note" id="map-note"></p>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="detail-sidebar">
+          <div class="sidebar-card">
+            <h3 class="sidebar-card-title">Interested in this property?</h3>
+            <p class="sidebar-card-sub">Request a viewing or ask a question. Our team will get back to you promptly.</p>
+
+            <div class="agent-row">
+              <div class="agent-avatar" aria-hidden="true">HE</div>
+              <div>
+                <span class="agent-name">World Class Properties Kenya Team</span>
+                <span class="agent-role">Your local property experts</span>
+              </div>
+            </div>
+
+            <form id="inquiry-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="inq-name">Full name <span class="req">*</span></label>
+                <input type="text" id="inq-name" class="form-input" required placeholder="Jane Smith" autocomplete="name">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="inq-email">Email address <span class="req">*</span></label>
+                <input type="email" id="inq-email" class="form-input" required placeholder="you@example.com" autocomplete="email">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="inq-phone">Phone number</label>
+                <input type="tel" id="inq-phone" class="form-input" placeholder="(555) 000-0000" autocomplete="tel">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="inq-type">I would like to</label>
+                <select id="inq-type" class="form-input">
+                  <option value="viewing">Book a viewing</option>
+                  <option value="inquiry">Ask a question</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="inq-message">Message <span class="req">*</span></label>
+                <textarea id="inq-message" class="form-input form-textarea" rows="4" required></textarea>
+              </div>
+              <p class="form-feedback" id="inq-feedback" role="status" aria-live="polite"></p>
+              <button type="submit" class="btn btn-primary btn-block" id="inq-submit">
+                <span class="btn-label">Request viewing</span>
+              </button>
+            </form>
+
+            <div class="sidebar-actions">
+              <a class="btn-call" href="tel:+15552345678">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5.17 12.8 19.8 19.8 0 0 1 2.11 4.14 2 2 0 0 1 4.09 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L8.09 10a16 16 0 0 0 5.91 5.91l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 16.9Z" stroke="currentColor" stroke-width="1.6"/></svg>
+                <span>Call (555) 234-5678</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="sidebar-card">
+            <h3 class="sidebar-card-title" style="font-size:18px; margin-bottom:16px;">Property summary</h3>
+            <div class="summary-list" id="summary-list">
+              <!-- filled by JS -->
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <a class="brand brand-footer" href="/">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 10.5L12 3l9 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M5.5 9.8V21h13V9.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9.5 21v-5.5h5V21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-name">World Class <span class="brand-accent">Properties</span></span>
+        </a>
+        <p class="footer-tagline">Helping you find a place that feels like home. Trusted listings, honest guidance, and personal support.</p>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-heading">Company</h4>
+        <ul class="footer-links">
+          <li><a href="/#about">About us</a></li>
+          <li><a href="/#listings">Listings</a></li>
+          <li><a href="/#how-it-works">How it works</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-heading">Property types</h4>
+        <ul class="footer-links">
+          <li><a href="/?type=House#listings">Houses</a></li>
+          <li><a href="/?type=Apartment#listings">Apartments</a></li>
+          <li><a href="/?type=Land#listings">Land</a></li>
+          <li><a href="/admin.html">Manage listings</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-heading">Contact</h4>
+        <ul class="footer-contact">
+          <li>120 Market Street, Suite 400<br>Austin, TX 78701</li>
+          <li><a href="tel:+15552345678">(555) 234-5678</a></li>
+          <li><a href="mailto:stevanomirai@gmail.com">stevanomirai@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="footer-year"></span> World Class Properties Kenya. All rights reserved.</p>
+      <p class="footer-bottom-note">Built with care for the people who call a place home.</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image viewer">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+    <button class="lightbox-btn prev" id="lightbox-prev" aria-label="Previous image">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="m15 19-7-7 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <img id="lightbox-img" src="" alt="Property photo enlarged">
+    <button class="lightbox-btn next" id="lightbox-next" aria-label="Next image">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="lightbox-counter" id="lightbox-counter"></div>
+  </div>
+
+  <script src="/property.js"></script>
+</body>
+</html>

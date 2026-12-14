@@ -1,0 +1,64 @@
+# thuraku — Work notes: World Class Properties Kenya / mirai-realestate worker
+
+Project home: `~/portfolios/realestate-worker` (this repo). This file is the running log.
+
+## 2026-12-14 — Consolidation: Express app retired, one site, one worker
+
+**Decision.** The Express app (`~/portfolios/MIRAI/msab7_ke`, repo `miraikaguta4-commits/msab7_ke`) is retired as a source of truth. It was never deployable to Cloudflare (needed Node + persistent `data/db.json` + `uploads/`). The Cloudflare worker `mirai-realestate` is the full replacement: same site design, same API contract, D1 instead of the JSON file, KV instead of `uploads/`, Hono instead of Express.
+
+**What was merged in from msab7_ke before deleting it (2026-12-14):**
+- `uploads/property*.png` (10 flyers, incl. Vantage View Park) → `public/images/properties/propertyN.png`, byte-identical copies.
+- `index.html` hero: Unsplash → `/images/properties/property1.png`.
+- Listing image URLs in D1: Unsplash → `/images/properties/...` via `migrations/0004_local_images.sql` (mapping mirrors old `data/db.json`).
+- NOT ported: `docs/SECURITY_PRIVACY.md` + `scripts/dev-environment.sh` (Express-era, inaccurate), `data/db.json` (D1 is canonical; test lead dropped), the default-admin-key hint in `admin.html`, duplicated admin init in `admin.js` (both deliberately removed 2026-12-13, kept removed).
+
+**Deleted locally 2026-12-14:** `~/portfolios/MIRAI/msab7_ke/` (after `.env` with ADMIN_KEY/PORT was copied to `~/portfolios/MIRAI/msab7_ke.pre-pull-backup-20261213-220726/`). GitHub copy of the repo remains as archive.
+
+## Live site
+- URL: https://mirai-realestate.jaguar999paw.workers.dev (admin at `/admin`)
+- Worker: `mirai-realestate` · D1: `mirai-realestate-db` (96941041-e54a-4b13-b5c9-5e6298d8d7b4) · KV: `UPLOADS` (26afc0f07eae41a582025ea068015473)
+- Frontend: static assets in `public/`; API in `src/index.js` (Hono), rules in `src/listing.js`; SPA fallback via `not_found_handling`; `/api/*`, `/uploads/*`, `/property/*` run worker-first; everything else served as static assets.
+
+## ⚠️ NOT yet deployed — apply from this machine when ready
+`wrangler` auth was expired on this machine (token could not be refreshed), so 2026-12-14 changes are committed but **not on the live site**. The live site still serves the 2026-12-13 deploy (version 9c8e002e-…, Unsplash images). To ship:
+
+```bash
+cd ~/portfolios/realestate-worker
+npx wrangler login                 # or export CLOUDFLARE_API_TOKEN=... (the old CLOUDFLARE_TOKEN in env did NOT verify)
+npx wrangler d1 migrations apply mirai-realestate-db --remote   # applies 0004 (image URLs)
+npm run deploy
+```
+
+Verify afterwards: `curl -s https://mirai-realestate.jaguar999paw.workers.dev/api/properties | grep -o '/images/properties/property1.png'` and hero on the homepage.
+
+## Local development
+- `npm run dev` → http://localhost:8787 (tested working 2026-12-14; hero + local images + API all verified)
+- Local DB: `npx wrangler d1 migrations apply mirai-realestate-db --local`
+- Admin without a secret fails closed by design. For local admin: put `ADMIN_KEY=...` in `.dev.vars` (gitignored); for prod: `npx wrangler secret put ADMIN_KEY`.
+
+## Broken leftover: `msab7-ke` worker (NOT deleted)
+https://msab7-ke.jaguar999paw.workers.dev is a static-only deploy of the old frontend: `/api/*` → 404, hero image 404. Left in place deliberately; remove with Cloudflare dashboard → Workers → `msab7-ke` → Delete, or `wrangler delete --name msab7-ke` once authenticated.
+
+## Backup / rollback points
+- Pre-consolidation Express snapshot: `~/portfolios/MIRAI/msab7_ke.pre-pull-backup-20261213-220726/`
+- D1 image URLs before 0004 were Unsplash URLs (see git history of this file / migration 0003)
+- Worker rollback: Cloudflare dashboard → Workers → mirai-realestate → Deployments → roll back to previous version
+
+## Improvement backlog (reliability · security · efficiency · effectiveness)
+See chat/consultant notes 2026-12-14; key items:
+1. `_headers` sends `X-Robots-Tag: noindex` for **all** pages — remove (or scope to `/admin*`) before the site can be found on Google.
+2. No Open Graph/Twitter meta, no sitemap.xml/robots.txt, no JSON-LD (RealEstateListing/LocalBusiness).
+3. Flyer PNGs are huge (≈7 MB total; hero 2.4 MB) → convert to WebP/AVIF at ~150–300 KB, add `loading="lazy"` below the fold + explicit width/height.
+4. Add Cloudflare Web Analytics (free, cookieless) + a `/api/health` endpoint + uptime monitor.
+5. Custom domain (e.g. worldclassproperties.co.ke) → unlocks WAF rules, edge rate-limiting, HSTS, branding.
+6. Rotate ADMIN_KEY (treat the old Express-era default as compromised), keep `wrangler secret put ADMIN_KEY`.
+7. CI: GitHub Action on push → `npm ci && wrangler deploy --dry-run` (or full deploy with secrets) to catch breakage before it ships.
+8. Contact email is inconsistent across the markup (stevanomirai@gmail.com vs hello@worldclassproperties.co.ke) — pick one. Add WhatsApp click-to-chat (flyers already advertise 0727 725 179).
+9. Content-Security-Policy: currently only nosniff/frame/referrer headers; add CSP (start with `script-src 'self' 'unsafe-inline'` then tighten).
+10. Turnstile on the lead form to stop lead spam; add honeypot field.
+11. D1: full-table JSON scans are fine at 6 rows; if listings grow, add real columns + indexes, plus `wrangler d1 export` backups on a schedule.
+12. GitHub hygiene: repo for this worker is private; enable Dependabot + secret scanning; never commit `.dev.vars`, `.admin-key`, `.dev.vars`.
+
+## Reference
+- Cloudflare account id: see `wrangler.jsonc` (workers.dev subdomain `jaguar999paw`)
+- Leads live only in D1 `leads` table — export before any schema change.
