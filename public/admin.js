@@ -464,37 +464,90 @@
     }
 
     $('leads-empty').hidden = true;
-    tbody.innerHTML = items.map(l => {
+    tbody.innerHTML = '';
+
+    // Leads are attacker-controlled input: build the DOM with
+    // createElement/textContent only — never innerHTML.
+    const el = (tag, className, text) => {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    };
+
+    items.forEach(l => {
       const typeLabel = l.type === 'viewing' ? 'Viewing' : l.type === 'valuation' ? 'Valuation' : 'Inquiry';
       const typePill = l.type === 'viewing' ? 'pill-blue' : (l.type === 'valuation' ? 'pill-amber' : 'pill-gray');
-      return `
-        <tr>
-          <td>
-            <div class="lead-contact">
-              <strong>${escapeHtml(l.name)}</strong>
-              <a href="mailto:${escapeHtml(l.email)}">${escapeHtml(l.email)}</a>
-              ${l.phone ? `<div>${escapeHtml(l.phone)}</div>` : ''}
-            </div>
-          </td>
-          <td>${l.propertyTitle ? `<a href="/property.html?id=${encodeURIComponent(l.propertyId)}" target="_blank" rel="noopener" style="color:var(--moss); font-weight:600; text-decoration:underline; text-underline-offset:3px;">${escapeHtml(l.propertyTitle)}</a>` : '<span style="color:#8a9591;">General</span>'}</td>
-          <td><span class="pill ${typePill}">${typeLabel}</span></td>
-          <td><div class="lead-message">${escapeHtml(l.message)}</div></td>
-          <td style="white-space:nowrap; color:var(--ink-muted);">${fmtDate(l.createdAt)}</td>
-          <td>
-            <select class="status-select" data-lead-status="${escapeHtml(l.id)}">
-              <option value="new" ${l.status === 'new' ? 'selected' : ''}>New</option>
-              <option value="contacted" ${l.status === 'contacted' ? 'selected' : ''}>Contacted</option>
-              <option value="closed" ${l.status === 'closed' ? 'selected' : ''}>Closed</option>
-            </select>
-          </td>
-          <td>
-            <div class="table-actions">
-              <button class="btn btn-danger btn-small" data-delete-lead="${escapeHtml(l.id)}">Delete</button>
-            </div>
-          </td>
-        </tr>
-      `;
-    }).join('');
+      const tr = document.createElement('tr');
+
+      // Contact cell
+      const contactTd = document.createElement('td');
+      const contact = el('div', 'lead-contact');
+      contact.appendChild(el('strong', null, l.name || ''));
+      const mail = el('a', null, l.email || '');
+      mail.href = 'mailto:' + String(l.email || '');
+      contact.appendChild(mail);
+      if (l.phone) contact.appendChild(el('div', null, l.phone));
+      contactTd.appendChild(contact);
+      tr.appendChild(contactTd);
+
+      // Property cell
+      const propertyTd = document.createElement('td');
+      if (l.propertyTitle) {
+        const link = el('a', null, l.propertyTitle);
+        link.href = '/property.html?id=' + encodeURIComponent(l.propertyId || '');
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.style.cssText = 'color:var(--moss); font-weight:600; text-decoration:underline; text-underline-offset:3px;';
+        propertyTd.appendChild(link);
+      } else {
+        const general = el('span', null, 'General');
+        general.style.color = '#8a9591';
+        propertyTd.appendChild(general);
+      }
+      tr.appendChild(propertyTd);
+
+      // Type pill cell
+      const typeTd = document.createElement('td');
+      typeTd.appendChild(el('span', 'pill ' + typePill, typeLabel));
+      tr.appendChild(typeTd);
+
+      // Message cell
+      const msgTd = document.createElement('td');
+      msgTd.appendChild(el('div', 'lead-message', l.message || ''));
+      tr.appendChild(msgTd);
+
+      // Date cell
+      const dateTd = document.createElement('td');
+      dateTd.style.cssText = 'white-space:nowrap; color:var(--ink-muted);';
+      dateTd.textContent = fmtDate(l.createdAt);
+      tr.appendChild(dateTd);
+
+      // Status select cell
+      const statusTd = document.createElement('td');
+      const select = el('select', 'status-select');
+      select.dataset.leadStatus = l.id || '';
+      [['new', 'New'], ['contacted', 'Contacted'], ['closed', 'Closed']].forEach(([value, label]) => {
+        const opt = el('option', null, label);
+        opt.value = value;
+        if (l.status === value) opt.selected = true;
+        select.appendChild(opt);
+      });
+      statusTd.appendChild(select);
+      tr.appendChild(statusTd);
+
+      // Delete button cell
+      const actionsTd = document.createElement('td');
+      const actions = el('div', 'table-actions');
+      const del = el('button', 'btn btn-danger btn-small', 'Delete');
+      del.type = 'button';
+      del.dataset.deleteLead = l.id || '';
+      actions.appendChild(del);
+      actionsTd.appendChild(actions);
+      tr.appendChild(actionsTd);
+
+      tbody.appendChild(tr);
+    });
 
     tbody.querySelectorAll('[data-lead-status]').forEach(sel => {
       sel.addEventListener('change', async () => {
