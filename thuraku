@@ -2,6 +2,17 @@
 
 Project home: `~/portfolios/realestate-worker` (this repo). This file is the running log.
 
+## 2026-12-16 — Thika Grove payment plans added
+
+Added a dedicated Thika Grove payment plans page from `~/Documents/Thika Grove Payment_Plan (3).pdf`:
+- `public/payment-plan.html` presents all three plot options (eighth acre, quarter acre, commercial acre) with the 3, 6, 9 and 12 month plans, buying price, 30% deposit and monthly installment in Ksh. Cash-price rows show the balance after deposit in the final column (marked `*`).
+- `public/payment-plan.js` handles mobile navigation, header scroll state, footer year and back-to-top; `public/_headers` caches it for 1 hour like the other scripts.
+- Linked from the main navigation and footer on the homepage, property page and payment plan page. Added a homepage promo section (`data-component="payment-plan-promo"`) and a payment plan card in the property sidebar.
+- Added `paymentPlanTitle` / `paymentPlanDescription` to `public/site-config.js`; scoped page/promo styles live in `public/components.css`.
+- Added `test/payment-plan.test.mjs` covering every table value, navigation/footer links and the homepage promo; extended `test/element-ids.test.mjs` and `test/site-config.test.mjs`.
+- Verification: `npm test` → 16/16 passing; `npm run deploy:dry-run` → 25 assets read, build successful.
+- No D1 migration needed. Changes are local/uncommitted and not yet pushed or deployed.
+
 ## 2026-12-16 — Current source and UI configuration check
 
 This is the current local source snapshot, not a claim that the uncommitted work is live:

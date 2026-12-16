@@ -32,4 +32,7 @@ test('shared brand config populates property and admin shell branding', () => {
   const admin = renderPage('admin');
   assert.equal(admin.window.document.querySelector('.admin-topbar .eyebrow span[data-brand-text="companyName"]').textContent, admin.window.WCP_BRAND.companyName);
   assert.equal(admin.window.document.title, admin.window.WCP_BRAND.adminTitle);
+
+  const paymentPlan = renderPage('payment-plan');
+  assert.equal(paymentPlan.window.document.title, paymentPlan.window.WCP_BRAND.paymentPlanTitle);
 });

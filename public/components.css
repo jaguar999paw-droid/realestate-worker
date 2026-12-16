@@ -163,9 +163,313 @@
   box-shadow: 0 8px 24px rgba(28, 30, 33, 0.05);
 }
 
+/* Payment plans */
+[data-component="payment-plan-promo"] {
+  scroll-margin-top: 88px;
+}
+
+.payment-plan-promo-section {
+  padding-top: 24px;
+}
+
+.payment-plan-promo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+  padding: 44px;
+  background: var(--blue-light);
+  border: 1px solid rgba(var(--blue-rgb), 0.14);
+  border-radius: var(--radius-md);
+}
+
+.payment-plan-promo .section-title {
+  margin-bottom: 16px;
+}
+
+.payment-plan-promo .section-lead {
+  margin-bottom: 26px;
+}
+
+.payment-plan-promo-prices {
+  display: grid;
+  gap: 14px;
+}
+
+.payment-plan-promo-price {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 18px 20px;
+  background: var(--white);
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.payment-plan-promo-size {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.payment-plan-promo-price strong {
+  font-family: var(--serif);
+  font-size: 24px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.payment-plan-promo-note {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.payment-plan-sidebar-card .sidebar-card-sub {
+  margin-bottom: 18px;
+}
+
+.payment-plan-intro {
+  padding: 56px 0 24px;
+}
+
+.payment-plan-intro-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  gap: 40px;
+  align-items: end;
+}
+
+.payment-plan-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.payment-plan-summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 14px;
+  text-align: center;
+  background: var(--paper-warm);
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius);
+}
+
+.payment-plan-summary-item strong {
+  font-family: var(--serif);
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--blue);
+}
+
+.payment-plan-summary-item span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.payment-plan-tables-section {
+  padding-top: 48px;
+}
+
+.payment-plan-list {
+  display: grid;
+  gap: 28px;
+}
+
+.payment-plan-card {
+  background: var(--white);
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.payment-plan-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--line-light);
+  background: var(--paper-warm);
+}
+
+.payment-plan-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.payment-plan-card-head h3 {
+  font-family: var(--serif);
+  font-size: 24px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.payment-plan-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 30px;
+  background: var(--blue-light);
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.payment-plan-table-wrap {
+  overflow-x: auto;
+}
+
+.payment-plan-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.payment-plan-table caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.payment-plan-table th,
+.payment-plan-table td {
+  padding: 15px 22px;
+  text-align: right;
+  border-bottom: 1px solid var(--line-light);
+  white-space: nowrap;
+}
+
+.payment-plan-table thead th {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  background: var(--white);
+}
+
+.payment-plan-table th[scope="row"],
+.payment-plan-table thead th:first-child {
+  text-align: left;
+}
+
+.payment-plan-table tbody th {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.payment-plan-table tbody td {
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.payment-plan-table tbody tr:last-child th,
+.payment-plan-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.payment-plan-table tbody tr:hover {
+  background: var(--paper-warm);
+}
+
+.payment-plan-cash-row th,
+.payment-plan-cash-row td {
+  background: var(--blue-light);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.payment-plan-cash-row td:last-child {
+  color: var(--blue);
+}
+
+.payment-plan-cash-row sup {
+  font-size: 11px;
+  margin-left: 2px;
+}
+
+.payment-plan-footnote {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.payment-plan-steps-section .steps-grid {
+  margin-top: 8px;
+}
+
+.payment-plan-contact-section {
+  padding-top: 24px;
+}
+
+.payment-plan-contact-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+  padding: 40px;
+  background: var(--blue-light);
+  border: 1px solid rgba(var(--blue-rgb), 0.14);
+  border-radius: var(--radius-md);
+}
+
+.payment-plan-contact-card .section-title {
+  margin-bottom: 12px;
+}
+
+.payment-plan-contact-card .section-lead {
+  max-width: 620px;
+}
+
+.payment-plan-contact-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.payment-plan-contact-actions .btn-outline {
+  background: var(--white);
+}
+
 @media (max-width: 860px) {
   [data-component="navigation"] .nav-link::after {
     display: none;
+  }
+
+  .payment-plan-promo,
+  .payment-plan-intro-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-plan-promo {
+    padding: 30px 24px;
+  }
+
+  .payment-plan-intro-layout {
+    gap: 28px;
   }
 
   [data-component="listings"] {
