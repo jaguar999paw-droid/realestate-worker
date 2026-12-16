@@ -28,7 +28,7 @@
 
   function fmtPrice(price, status) {
     const n = Number(price) || 0;
-    const base = n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+    const base = n.toLocaleString('en-KE', { style: 'currency', currency: 'KES', maximumFractionDigits: 0 });
     return status === 'For Rent' ? base + '/mo' : base;
   }
 
@@ -498,7 +498,7 @@
         link.href = '/property.html?id=' + encodeURIComponent(l.propertyId || '');
         link.target = '_blank';
         link.rel = 'noopener';
-        link.style.cssText = 'color:var(--moss); font-weight:600; text-decoration:underline; text-underline-offset:3px;';
+        link.style.cssText = 'color:var(--blue); font-weight:600; text-decoration:underline; text-underline-offset:3px;';
         propertyTd.appendChild(link);
       } else {
         const general = el('span', null, 'General');

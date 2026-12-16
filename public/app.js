@@ -36,7 +36,7 @@
 
   function formatPrice(price, status, period) {
     const n = Number(price) || 0;
-    const formatted = n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+    const formatted = n.toLocaleString('en-KE', { style: 'currency', currency: 'KES', maximumFractionDigits: 0 });
     if (status === 'For Rent' || period === 'month') {
       return `${formatted}<span class="price-period">/mo</span>`;
     }
@@ -270,8 +270,8 @@
     add('location', 'Location', f.location);
     add('type', 'Type', f.type);
     add('status', 'Status', f.status);
-    add('minPrice', 'Min price', f.minPrice ? '$' + Number(f.minPrice).toLocaleString() : '');
-    add('maxPrice', 'Max price', f.maxPrice ? '$' + Number(f.maxPrice).toLocaleString() : '');
+    add('minPrice', 'Min price', f.minPrice ? 'KES ' + Number(f.minPrice).toLocaleString() : '');
+    add('maxPrice', 'Max price', f.maxPrice ? 'KES ' + Number(f.maxPrice).toLocaleString() : '');
     add('minBeds', 'Min beds', f.minBeds ? f.minBeds + '+' : '');
     add('minBaths', 'Min baths', f.minBaths ? f.minBaths + '+' : '');
     add('minArea', 'Min area', f.minArea ? Number(f.minArea).toLocaleString() + ' sqft' : '');

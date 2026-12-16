@@ -2,13 +2,24 @@
 
 Project home: `~/portfolios/realestate-worker` (this repo). This file is the running log.
 
+## 2026-12-16 — Current source and UI configuration check
+
+This is the current local source snapshot, not a claim that the uncommitted work is live:
+- Worktree is on `fix/phase-1` with local changes; production changes only after merge to `main` and a successful deploy workflow.
+- Current source formats prices as KES (`en-KE`), configures `API_LIMITER` at 300 requests per 60 seconds, and runs tests plus remote D1 migrations in the CI deploy workflow.
+- Public and local APIs returned 6 listings; local D1 had 0 leads at inspection time.
+- Shared public identity/contact values are in `public/site-config.js`; design tokens are in `public/design-tokens.css`; component-scoped additions are in `public/components.css`. Most established component rules still live in `public/styles.css`, so extraction is incremental.
+- UI uses system-ui/Georgia, not the previously linked Google fonts; the unused third-party font requests and matching CSP allowances have been removed.
+- The displayed Austin address remains unverified placeholder content. Instagram and LinkedIn links are generic. Verify these before launch.
+- Earlier dated entries below are historical snapshots; where they conflict with current source, this section and the code are current.
+
 ## 2026-12-14 — Consolidation: Express app retired, one site, one worker
 
 **Decision.** The Express app (`~/portfolios/MIRAI/msab7_ke`, repo `miraikaguta4-commits/msab7_ke`) is retired as a source of truth. It was never deployable to Cloudflare (needed Node + persistent `data/db.json` + `uploads/`). The Cloudflare worker `mirai-realestate` is the full replacement: same site design, same API contract, D1 instead of the JSON file, KV instead of `uploads/`, Hono instead of Express.
 
 **What was merged in from msab7_ke before deleting it (2026-12-14):**
 - `uploads/property*.png` (10 flyers, incl. Vantage View Park) → `public/images/properties/propertyN.png`, byte-identical copies.
-- `index.html` hero: Unsplash → `/images/properties/property1.png`.
+- `index.html` hero: Unsplash → local hero image (PNG then; WebP as of 2026-12-14).
 - Listing image URLs in D1: Unsplash → `/images/properties/...` via `migrations/0004_local_images.sql` (mapping mirrors old `data/db.json`).
 - NOT ported: `docs/SECURITY_PRIVACY.md` + `scripts/dev-environment.sh` (Express-era, inaccurate), `data/db.json` (D1 is canonical; test lead dropped), the default-admin-key hint in `admin.html`, duplicated admin init in `admin.js` (both deliberately removed 2026-12-13, kept removed).
 
@@ -19,17 +30,16 @@ Project home: `~/portfolios/realestate-worker` (this repo). This file is the run
 - Worker: `mirai-realestate` · D1: `mirai-realestate-db` (96941041-e54a-4b13-b5c9-5e6298d8d7b4) · KV: `UPLOADS` (26afc0f07eae41a582025ea068015473)
 - Frontend: static assets in `public/`; API in `src/index.js` (Hono), rules in `src/listing.js`; SPA fallback via `not_found_handling`; `/api/*`, `/uploads/*`, `/property/*` run worker-first; everything else served as static assets.
 
-## ⚠️ NOT yet deployed — apply from this machine when ready
-`wrangler` auth was expired on this machine (token could not be refreshed), so 2026-12-14 changes are committed but **not on the live site**. The live site still serves the 2026-12-13 deploy (version 9c8e002e-…, Unsplash images). To ship:
+## Deployed — 2026-12-14 (late)
+The "not yet deployed" state below is superseded. What shipped:
+- Repo pushed to GitHub (github.com/jaguar999paw-droid/realestate-worker, private). CI green on `main`: dry-run build + deploy via repo secrets `CLOUDFLARE_API_TOKEN`/`CLOUDFLARE_ACCOUNT_ID`. Push to `main` auto-deploys.
+- Images converted to WebP (7.07 MB → 0.93 MB); PNG originals kept only in git history; D1 repointed via migration **0004 (applied remotely 2026-12-14)**; verified `/images/properties/property1.webp` → 200 image/webp.
+- `_headers`: site-wide `noindex` removed (it was blocking indexing everywhere); now `noindex` on `/admin*` only. Added Permissions-Policy + CSP (FB plugin allowed; Google Maps allowed in `frame-src`; `frame-ancestors 'none'`). Cache: `/images/*` 1y immutable; JS/CSS 1h; HTML default.
+- Admin leads table renders via `createElement`/`textContent` only — no `innerHTML` for lead data.
+- Dependabot: version-update PRs + vulnerability alerts + automated security fixes enabled (2026-12-14).
+- `CONTEXT.md` holds the full ops log (gitignored, local only).
 
-```bash
-cd ~/portfolios/realestate-worker
-npx wrangler login                 # or export CLOUDFLARE_API_TOKEN=... (the old CLOUDFLARE_TOKEN in env did NOT verify)
-npx wrangler d1 migrations apply mirai-realestate-db --remote   # applies 0004 (image URLs)
-npm run deploy
-```
-
-Verify afterwards: `curl -s https://mirai-realestate.jaguar999paw.workers.dev/api/properties | grep -o '/images/properties/property1.png'` and hero on the homepage.
+Pre-deploy snapshot of remote D1 image URLs: `/tmp/opencode/d1-images-before-0004.json` (2026-12-14).
 
 ## Local development
 - `npm run dev` → http://localhost:8787 (tested working 2026-12-14; hero + local images + API all verified)
@@ -45,19 +55,18 @@ https://msab7-ke.jaguar999paw.workers.dev is a static-only deploy of the old fro
 - Worker rollback: Cloudflare dashboard → Workers → mirai-realestate → Deployments → roll back to previous version
 
 ## Improvement backlog (reliability · security · efficiency · effectiveness)
-See chat/consultant notes 2026-12-14; key items:
-1. `_headers` sends `X-Robots-Tag: noindex` for **all** pages — remove (or scope to `/admin*`) before the site can be found on Google.
-2. No Open Graph/Twitter meta, no sitemap.xml/robots.txt, no JSON-LD (RealEstateListing/LocalBusiness).
-3. Flyer PNGs are huge (≈7 MB total; hero 2.4 MB) → convert to WebP/AVIF at ~150–300 KB, add `loading="lazy"` below the fold + explicit width/height.
+See chat/consultant notes + CONTEXT.md (2026-12-14). Done already: #1 (noindex scoped to /admin, 2026-12-14), #3 (all media → WebP, ~87% smaller), #7 (CI: dry-run + deploy on push to main; green), #9 (CSP + Permissions-Policy shipped 2026-12-14; tighten by moving inline JS to files), #12 (Dependabot + vuln alerts on). Remaining:
+1. Site-wide SEO: robots.txt, sitemap.xml, JSON-LD (LocalBusiness/RealEstateListing), OG/Twitter cards — none exist yet.
+2. No Open Graph/Twitter meta, no JSON-LD (RealEstateListing/LocalBusiness).
+3. ~~Flyers in WebP~~ done. Add `loading="lazy"` below the fold + explicit width/height everywhere.
 4. Add Cloudflare Web Analytics (free, cookieless) + a `/api/health` endpoint + uptime monitor.
 5. Custom domain (e.g. worldclassproperties.co.ke) → unlocks WAF rules, edge rate-limiting, HSTS, branding.
 6. Rotate ADMIN_KEY (treat the old Express-era default as compromised), keep `wrangler secret put ADMIN_KEY`.
-7. CI: GitHub Action on push → `npm ci && wrangler deploy --dry-run` (or full deploy with secrets) to catch breakage before it ships.
-8. Contact email is inconsistent across the markup (stevanomirai@gmail.com vs hello@worldclassproperties.co.ke) — pick one. Add WhatsApp click-to-chat (flyers already advertise 0727 725 179).
-9. Content-Security-Policy: currently only nosniff/frame/referrer headers; add CSP (start with `script-src 'self' 'unsafe-inline'` then tighten).
+8. Add WhatsApp click-to-chat using the configured business number; confirm the destination number before enabling it.
 10. Turnstile on the lead form to stop lead spam; add honeypot field.
 11. D1: full-table JSON scans are fine at 6 rows; if listings grow, add real columns + indexes, plus `wrangler d1 export` backups on a schedule.
-12. GitHub hygiene: repo for this worker is private; enable Dependabot + secret scanning; never commit `.dev.vars`, `.admin-key`, `.dev.vars`.
+12. GitHub hygiene done (Dependabot + secret scanning recommended next); never commit `.dev.vars`, `.admin-key`, `.env`.
+13. Confirm business contact details, real listing provenance/photos, and live deployment state before representing the site as launch-ready.
 
 ## Reference
 - Cloudflare account id: see `wrangler.jsonc` (workers.dev subdomain `jaguar999paw`)

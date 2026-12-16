@@ -18,6 +18,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm test
       - name: Worker dry-run build
         run: npx wrangler deploy --dry-run
 

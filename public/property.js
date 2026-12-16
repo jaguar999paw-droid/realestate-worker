@@ -4,7 +4,9 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const params = new URLSearchParams(window.location.search);
-  const propertyId = params.get('id');
+  // Accept both /property?id=X and the pretty form /property/X
+  const pathId = (window.location.pathname.match(/^\/property\/([^/]+)/) || [])[1];
+  const propertyId = params.get('id') || pathId || '';
 
   let property = null;
   let currentImage = 0;
@@ -20,7 +22,7 @@
 
   function formatPrice(price, status, period) {
     const n = Number(price) || 0;
-    const formatted = n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+    const formatted = n.toLocaleString('en-KE', { style: 'currency', currency: 'KES', maximumFractionDigits: 0 });
     if (status === 'For Rent' || period === 'month') {
       return `${formatted}<span class="price-period">/month</span>`;
     }
@@ -81,7 +83,7 @@
 
   function renderProperty(p) {
     property = p;
-    document.title = `${p.title} | World Class Properties Kenya`;
+    document.title = `${p.title} | ${window.WCP_BRAND?.companyName || 'World Class Properties Kenya'}`;
     $('breadcrumb-current').textContent = p.title;
 
     // Gallery
@@ -112,7 +114,7 @@
     $('detail-status-pill').textContent = p.status;
     $('detail-title').textContent = p.title;
     $('detail-address').textContent = `${p.address}${p.location ? (p.address.includes(p.location) ? '' : ', ' + p.location) : ''}`;
-    $('detail-price').innerHTML = formatPrice(p.price, p.status, p.pricePeriod);
+    if ($('detail-price')) $('detail-price').innerHTML = formatPrice(p.price, p.status, p.pricePeriod);
 
     // Facts
     const isLand = p.type === 'Land';
@@ -142,7 +144,7 @@
     }
 
     // Map
-    const mapQuery = encodeURIComponent(p.address || p.location || '');
+    const mapQuery = encodeURIComponent((p.address || p.location || '') + ', Kenya');
     $('detail-map').src = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
     $('map-note').textContent = `Map shows the approximate area for ${p.address || p.location}.`;
 
@@ -262,6 +264,11 @@
     onScroll();
   }
 
+  function showLoadError() {
+    $('property-loading').hidden = true;
+    $('property-error').hidden = false;
+  }
+
   async function init() {
     const year = $('footer-year');
     if (year) year.textContent = String(new Date().getFullYear());
@@ -293,17 +300,19 @@
     // Inquiry
     $('inq-type').addEventListener('change', updateInquiryButton);
     $('inquiry-form').addEventListener('submit', handleInquirySubmit);
+    $('property-retry').addEventListener('click', () => window.location.reload());
 
     if (!propertyId) { showNotFound(); return; }
 
     try {
       const res = await fetch('/api/properties/' + encodeURIComponent(propertyId));
-      if (!res.ok) { showNotFound(); return; }
+      if (res.status === 404) { showNotFound(); return; }
+      if (!res.ok) { showLoadError(); return; }
       const data = await res.json();
       renderProperty(data);
     } catch (err) {
       console.error(err);
-      showNotFound();
+      showLoadError();
     }
   }
 

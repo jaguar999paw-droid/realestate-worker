@@ -33,18 +33,18 @@ async function record(c, kind) {
   ]);
 }
 
-// Mirror the Express deployment: security headers + 100 API requests per 15 min per IP.
+// Security headers + a generous per-IP limit (mobile carriers share IPs). No database writes.
 // (Static assets get the same headers from public/_headers; this covers /api/* responses.)
 app.use('/api/*', async (c, next) => {
   c.header('X-Content-Type-Options', 'nosniff');
   c.header('Referrer-Policy', 'strict-origin-when-cross-origin');
   c.header('X-Frame-Options', 'DENY');
   c.header('X-XSS-Protection', '1; mode=block');
-  if (await overLimit(c, 'global', 100, 15 * 60000)) {
-    return c.json({ error: 'Too many requests from this IP, please try again later.' }, 429);
+  const ip = c.req.header('CF-Connecting-IP') || 'local';
+  if (c.env.API_LIMITER && !(await c.env.API_LIMITER.limit({ key: ip })).success) {
+    return c.json({ error: 'Too many requests. Try again in a minute.' }, 429);
   }
   await next();
-  await record(c, 'global');
 });
 
 // Fails closed: with no ADMIN_KEY secret set, nothing is accepted.
